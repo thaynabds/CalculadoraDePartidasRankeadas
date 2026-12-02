@@ -1,3 +1,5 @@
+> 🔗 **Demonstração ao vivo:** https://thaynabdstec.com/calculadora-demo/
+
 # Calculadora de Partidas Rankeadas 🎮
 
 Projeto em Python que calcula o saldo de vitórias e classifica o nível de um jogador com base na quantidade de vitórias.
