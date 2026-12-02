@@ -1,0 +1,11 @@
+.demo .demo-form { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); align-items: end; background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 1.2rem; }
+.demo label { display: grid; gap: .3rem; font-weight: 600; }
+.demo input { font: inherit; padding: .6rem .7rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--fundo); color: var(--texto); }
+.demo input:focus-visible { outline: 3px solid var(--roxo); outline-offset: 2px; }
+.demo-msg { min-height: 1.5rem; font-weight: 600; }
+.demo-msg.erro { color: #b3261e; }
+.barra { height: 14px; background: var(--roxo-claro); border-radius: 999px; overflow: hidden; margin-top: .6rem; }
+.barra span { display: block; height: 100%; width: 0; background: var(--roxo); border-radius: 999px; transition: width .4s ease; }
+.tabela { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+.tabela th, .tabela td { text-align: left; padding: .6rem .9rem; border-bottom: 1px solid var(--borda); }
+.tabela tr.atual td { background: var(--roxo-claro); font-weight: 700; }
