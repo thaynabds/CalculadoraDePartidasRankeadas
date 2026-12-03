@@ -1,24 +1,7 @@
 (() => {
   'use strict';
   const CHAVE = 'calculadora-partidas-v1';
-  // Faixas da tabela do projeto. Entre 10 e 10 (exato) o original caía em "Imortal" por erro; aqui o 10 vira Bronze.
-  const NIVEIS = [
-    { ate: 9, nome: 'Ferro', faixa: 'Menor que 10' },
-    { ate: 20, nome: 'Bronze', faixa: '10 a 20' },
-    { ate: 50, nome: 'Prata', faixa: '21 a 50' },
-    { ate: 80, nome: 'Ouro', faixa: '51 a 80' },
-    { ate: 90, nome: 'Diamante', faixa: '81 a 90' },
-    { ate: 100, nome: 'Lendário', faixa: '91 a 100' },
-    { ate: Infinity, nome: 'Imortal', faixa: '101 ou mais' },
-  ];
-
-  const nivelDe = (v) => NIVEIS.findIndex((n) => v <= n.ate);
-
-  function lerInteiro(texto) {
-    const t = String(texto || '').trim();
-    if (!/^\d+$/.test(t)) return { erro: 'Informe um número inteiro, igual ou maior que zero.' };
-    return { valor: parseInt(t, 10) };
-  }
+  const { NIVEIS, nivelDe, lerInteiro, progresso, resumo } = window.RegrasCalculadora;
 
   function carregar() {
     try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { return []; }
@@ -40,25 +23,16 @@
   }
 
   function mostrarResultado(v, d) {
-    const saldo = v - d;
-    const i = nivelDe(v);
-    const nivel = NIVEIS[i];
+    const r = resumo(v, d);
+    const p = progresso(v);
     document.getElementById('resultado').hidden = false;
-    document.getElementById('nivel').textContent = 'Nível: ' + nivel.nome;
-    document.getElementById('frase').textContent = 'O herói tem saldo de ' + saldo + ' e está no nível ' + nivel.nome + '.';
-    const barra = document.getElementById('barra-preenchida');
-    const proximo = NIVEIS[i + 1];
-    if (proximo) {
-      const inicio = i === 0 ? 0 : NIVEIS[i - 1].ate + 1;
-      const tamanho = proximo.ate - inicio + 1;
-      const pct = Math.min(100, Math.round(((v - inicio + 1) / tamanho) * 100));
-      document.getElementById('proximo').textContent = 'Faltam ' + (NIVEIS[i].ate + 1 - v) + ' vitórias para ' + proximo.nome + '.';
-      barra.style.width = pct + '%';
-    } else {
-      document.getElementById('proximo').textContent = 'Nível máximo da tabela.';
-      barra.style.width = '100%';
-    }
-    desenharTabela(i);
+    document.getElementById('nivel').textContent = 'Nível: ' + r.nivel;
+    document.getElementById('frase').textContent = r.frase;
+    document.getElementById('proximo').textContent = p.proximo
+      ? 'Faltam ' + p.faltam + ' vitórias para ' + p.proximo + '.'
+      : 'Nível máximo da tabela.';
+    document.getElementById('barra-preenchida').style.width = p.pct + '%';
+    desenharTabela(p.indice);
   }
 
   function desenharHistorico() {
@@ -83,8 +57,8 @@
     if (v.erro || d.erro) { msg.textContent = (v.erro ? 'Vitórias: ' + v.erro : '') + (d.erro ? ' Derrotas: ' + d.erro : ''); msg.className = 'demo-msg erro'; return; }
     msg.textContent = ''; msg.className = 'demo-msg';
     mostrarResultado(v.valor, d.valor);
-    const nivel = NIVEIS[nivelDe(v.valor)].nome;
-    salvar([{ vitorias: v.valor, derrotas: d.valor, saldo: v.valor - d.valor, nivel }, ...carregar()]);
+    const r = resumo(v.valor, d.valor);
+    salvar([{ vitorias: v.valor, derrotas: d.valor, saldo: r.saldo, nivel: r.nivel }, ...carregar()]);
     desenharHistorico();
   });
 
