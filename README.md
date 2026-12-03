@@ -2,6 +2,8 @@
 
 # Calculadora de Partidas Rankeadas 🎮
 
+<!-- testes -->[![Testes](https://img.shields.io/badge/testes-4%20automatizados-2e7d32)](.github/workflows/testes.yml)<!-- /testes -->
+
 Projeto em Python que calcula o saldo de vitórias e classifica o nível de um jogador com base na quantidade de vitórias.
 
 ## 🎯 Objetivo

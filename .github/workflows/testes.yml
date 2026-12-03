@@ -1,0 +1,21 @@
+name: testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check demo/app.js && node --check demo/regras.js
+      - run: node --test testes/*.test.mjs
+      - name: Contador de testes do README em dia
+        run: node --test scripts/contar-testes.test.mjs && node scripts/contar-testes.mjs --verificar
